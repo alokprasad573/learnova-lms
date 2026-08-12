@@ -24,53 +24,9 @@ export const ToastProvider = ({ children }) => {
   const info = useCallback((msg, dur) => addToast(msg, 'info', dur), [addToast]);
 
   return (
-    <ToastContext.Provider value={{ addToast, success, error, warning, info, removeToast }}>
+    <ToastContext.Provider value={{ toasts, addToast, success, error, warning, info, removeToast, remove: removeToast }}>
       {children}
-      <ToastContainer toasts={toasts} onRemove={removeToast} />
     </ToastContext.Provider>
-  );
-};
-
-const toastStyles = {
-  success: 'bg-emerald-600 text-white',
-  error: 'bg-red-600 text-white',
-  warning: 'bg-amber-500 text-white',
-  info: 'bg-primary-600 text-white',
-};
-
-const toastIcons = {
-  success: CheckCircle,
-  error: XCircle,
-  warning: AlertCircle,
-  info: Info,
-};
-
-const ToastContainer = ({ toasts, onRemove }) => {
-  if (!toasts.length) return null;
-  return (
-    <div className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-3 pointer-events-none">
-      {toasts.map((toast) => {
-        const Icon = toastIcons[toast.type];
-        return (
-          <div
-            key={toast.id}
-            className={`toast pointer-events-auto ${toastStyles[toast.type]}`}
-            role="alert"
-            aria-live="assertive"
-          >
-            <Icon className="w-5 h-5 shrink-0" />
-            <span className="flex-1">{toast.message}</span>
-            <button
-              onClick={() => onRemove(toast.id)}
-              className="shrink-0 opacity-70 hover:opacity-100 transition-opacity"
-              aria-label="Dismiss notification"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        );
-      })}
-    </div>
   );
 };
 
